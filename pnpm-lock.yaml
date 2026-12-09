@@ -131,7 +131,7 @@ importers:
         specifier: ^10.1.0
         version: 10.1.0
       cz-conventional-changelog:
-        specifier: ^6.1.0
+        specifier: ^6.1.1
         version: 6.1.1(@types/node@25.0.10)(typescript@5.9.3)
       lodash.camelcase:
         specifier: ^4.3.0
