@@ -21,10 +21,10 @@ const assertInlineOrText = assert([...Object.values(INLINES), 'text'].sort());
 
 const assertList = assert([BLOCKS.LIST_ITEM]);
 const assertVoidEntryLink = assertLink('Entry', VOID_CONTENT);
-const assertTableCell = (nodeTypes: string[]) =>
+const assertTableCell = (nodeType: BLOCKS.TABLE_CELL | BLOCKS.TABLE_HEADER_CELL) =>
   assert(
     () => ({
-      nodeTypes,
+      nodeTypes: CONTAINERS[nodeType],
       min: 1,
     }),
     (data, path) => {
@@ -63,8 +63,8 @@ const nodeValidator: Record<Node['nodeType'], NodeAssertion<any>> = {
     nodeTypes: [BLOCKS.TABLE_CELL, BLOCKS.TABLE_HEADER_CELL],
     min: 1,
   })),
-  [BLOCKS.TABLE_CELL]: assertTableCell([BLOCKS.PARAGRAPH, BLOCKS.EMBEDDED_ASSET]),
-  [BLOCKS.TABLE_HEADER_CELL]: assertTableCell([BLOCKS.PARAGRAPH]),
+  [BLOCKS.TABLE_CELL]: assertTableCell(BLOCKS.TABLE_CELL),
+  [BLOCKS.TABLE_HEADER_CELL]: assertTableCell(BLOCKS.TABLE_HEADER_CELL),
   [INLINES.HYPERLINK]: new HyperLinkAssertion(),
   [INLINES.EMBEDDED_ENTRY]: assertVoidEntryLink,
   [INLINES.EMBEDDED_RESOURCE]: assertLink('Contentful:Entry', VOID_CONTENT),
