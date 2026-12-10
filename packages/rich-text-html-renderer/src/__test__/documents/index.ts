@@ -12,4 +12,5 @@ export { default as ulDoc } from './ul';
 export { default as quoteDoc } from './quote';
 export { default as tableDoc } from './table';
 export { default as tableWithHeaderDoc } from './table-header';
+export { default as tableWithAssetDoc } from './table-with-asset';
 export { default as tableWithSpansDoc } from './table-spans';
