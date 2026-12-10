@@ -46,6 +46,9 @@
   },
   "release": {
     "projectsRelationship": "independent",
+    "releaseTag": {
+      "checkAllBranchesWhen": true
+    },
     "version": {
       "conventionalCommits": true,
       "git": {
