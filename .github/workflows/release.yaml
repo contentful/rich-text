@@ -59,7 +59,10 @@ jobs:
       - name: Version and tag packages
         env:
           GITHUB_TOKEN: ${{ steps.vault.outputs.GITHUB_PACKAGES_WRITE_TOKEN }}
-        run: pnpm nx release version
+        run: |
+          git config --global user.name "GitHub CI"
+          git config --global user.email "github-actions@github.com"
+          pnpm nx release version
 
       - name: Publish packages
         env:
