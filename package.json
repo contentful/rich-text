@@ -63,7 +63,7 @@
     "nx": "23.3.0",
     "prettier": "^3.10.2",
     "rimraf": "6.1.4",
-    "rollup": "^4.70.0",
+    "rollup": "^4.70.2",
     "rollup-plugin-json": "^4.0.0",
     "typescript": "5.9.3"
   },
