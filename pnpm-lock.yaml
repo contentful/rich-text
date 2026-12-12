@@ -22,8 +22,8 @@ importers:
         specifier: 23.3.0
         version: 23.3.0(@babel/traverse@7.29.7)(@swc/cli@0.8.2(@swc/core@1.16.30))(@swc/core@1.16.30)(nx@23.3.0(@swc/core@1.16.30))
       '@rollup/plugin-commonjs':
-        specifier: ^29.1.0
-        version: 29.1.0(rollup@4.70.2)
+        specifier: ^29.1.1
+        version: 29.1.1(rollup@4.70.2)
       '@rollup/plugin-node-resolve':
         specifier: 16.1.0
         version: 16.1.0(rollup@4.70.2)
@@ -1651,8 +1651,8 @@ packages:
     resolution: {integrity: sha512-QNqXyfVS2wm9hweSYD2O7F0G06uurj9kZ96TRQE5Y9hU7+tgdZwIkbAKc5Ocy1HxEY2kuDQa6cQ1WRs/O5LFKA==}
     engines: {node: ^12.20.0 || ^14.18.0 || >=16.0.0}
 
-  '@rollup/plugin-commonjs@29.1.0':
-    resolution: {integrity: sha512-JgYUVs1MX2AtgeaksP4y0wWhc6mVjbGLWElxwycF2uspybSU2Souhsk8FprnhiAdLONVDq6qn9g9vJu6T9g+dw==}
+  '@rollup/plugin-commonjs@29.1.1':
+    resolution: {integrity: sha512-zOyn4U4D2oSZWZPb270yO1JIReLaPm7xeNMpYYnZc+agLWr9ENDz+zfnj3z9BeG2P/eKE2ydUTsEuGpzw3k77Q==}
     engines: {node: '>=16.0.0 || 14 >= 14.17'}
     peerDependencies:
       rollup: ^2.68.0||^3.0.0||^4.0.0||^5.0.0
@@ -7054,7 +7054,7 @@ snapshots:
 
   '@pkgr/core@0.2.9': {}
 
-  '@rollup/plugin-commonjs@29.1.0(rollup@4.70.2)':
+  '@rollup/plugin-commonjs@29.1.1(rollup@4.70.2)':
     dependencies:
       '@rollup/pluginutils': 5.6.0(rollup@4.70.2)
       commondir: 1.0.1
