@@ -39,7 +39,7 @@
     "@commitlint/config-conventional": "21.3.0",
     "@nx/js": "23.3.0",
     "@rollup/plugin-commonjs": "^29.1.0",
-    "@rollup/plugin-node-resolve": "16.0.3",
+    "@rollup/plugin-node-resolve": "16.1.0",
     "@rollup/plugin-swc": "0.4.1",
     "@swc/core": "1.16.30",
     "@swc/cli": "0.8.2",
