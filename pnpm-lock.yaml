@@ -28,8 +28,8 @@ importers:
         specifier: 16.1.0
         version: 16.1.0(rollup@5.0.4)
       '@rollup/plugin-swc':
-        specifier: 0.5.0
-        version: 0.5.0(@swc/core@1.16.31)(rollup@5.0.4)
+        specifier: 0.5.1
+        version: 0.5.1(@swc/core@1.16.31)(rollup@5.0.4)
       '@swc/cli':
         specifier: 0.8.2
         version: 0.8.2(@swc/core@1.16.31)
@@ -1669,8 +1669,8 @@ packages:
       rollup:
         optional: true
 
-  '@rollup/plugin-swc@0.5.0':
-    resolution: {integrity: sha512-CtL/LGLXql97VLyw0ZdffoVzNpC6aubdfvXJqVgaXr76TpmplsXicVf3QkSN2DnqnpqqZ2vQSJLDkUDn3TlxSQ==}
+  '@rollup/plugin-swc@0.5.1':
+    resolution: {integrity: sha512-H0VT5IC757TijpeluNbjHiZb5a1nyEAz+4bGicoZAd5VWdbCrq8ef++1fQZH1HZNbnY97QID3HXhRNDPUjaPxg==}
     engines: {node: '>=14.0.0'}
     peerDependencies:
       '@swc/core': ^1.3.0
@@ -7068,7 +7068,7 @@ snapshots:
     optionalDependencies:
       rollup: 5.0.4
 
-  '@rollup/plugin-swc@0.5.0(@swc/core@1.16.31)(rollup@5.0.4)':
+  '@rollup/plugin-swc@0.5.1(@swc/core@1.16.31)(rollup@5.0.4)':
     dependencies:
       '@rollup/pluginutils': 5.6.0(rollup@5.0.4)
       '@swc/core': 1.16.31
