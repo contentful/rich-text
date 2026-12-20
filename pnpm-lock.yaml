@@ -97,7 +97,7 @@ importers:
         specifier: 6.1.5
         version: 6.1.5
       rollup:
-        specifier: ^5.0.2
+        specifier: ^5.0.4
         version: 5.0.4
       rollup-plugin-json:
         specifier: ^4.0.0
