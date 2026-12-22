@@ -1,4 +1,4 @@
-import { BLOCKS, INLINES, MARKS } from '@contentful/rich-text-types';
+import { BLOCKS, INLINES, MARKS, validateRichTextDocument } from '@contentful/rich-text-types';
 
 import { richTextFromMarkdown } from '..';
 
@@ -171,5 +171,81 @@ describe('links', () => {
         ),
       ),
     );
+  });
+});
+
+describe('blockquotes', () => {
+  const paragraph = (value: string, ...marks: string[]) =>
+    block(BLOCKS.PARAGRAPH, {}, text(value, ...marks.map(mark)));
+
+  test('keeps paragraphs in a blockquote', async () => {
+    const result = await richTextFromMarkdown('> first\n>\n> second');
+
+    expect(result).toEqual(
+      document({}, block(BLOCKS.QUOTE, {}, paragraph('first'), paragraph('second'))),
+    );
+  });
+
+  test('turns a heading in a blockquote into a paragraph', async () => {
+    const result = await richTextFromMarkdown('> ## Title **bold**\n> body');
+
+    expect(result).toEqual(
+      document(
+        {},
+        block(
+          BLOCKS.QUOTE,
+          {},
+          block(BLOCKS.PARAGRAPH, {}, text('Title '), text('bold', mark(MARKS.BOLD))),
+          paragraph('body'),
+        ),
+      ),
+    );
+  });
+
+  test('turns list items in a blockquote into paragraphs', async () => {
+    const result = await richTextFromMarkdown('> intro\n> - one\n> - two\n>   1. nested');
+
+    expect(result).toEqual(
+      document(
+        {},
+        block(
+          BLOCKS.QUOTE,
+          {},
+          paragraph('intro'),
+          paragraph('one'),
+          paragraph('two'),
+          paragraph('nested'),
+        ),
+      ),
+    );
+  });
+
+  test('flattens a nested blockquote', async () => {
+    const result = await richTextFromMarkdown('> outer\n> > inner');
+
+    expect(result).toEqual(
+      document({}, block(BLOCKS.QUOTE, {}, paragraph('outer'), paragraph('inner'))),
+    );
+  });
+
+  test('drops a thematic break and keeps table text in a blockquote', async () => {
+    const result = await richTextFromMarkdown('> a\n>\n> ---\n>\n> | h |\n> |---|\n> | c |');
+
+    expect(result).toEqual(
+      document({}, block(BLOCKS.QUOTE, {}, paragraph('a'), paragraph('h'), paragraph('c'))),
+    );
+  });
+
+  test.each([
+    '> # heading',
+    '> - item',
+    '> > nested',
+    '> ---',
+    '> | h |\n> |---|\n> | c |',
+    '- > quote in a list\n  > - item',
+  ])('creates a valid document for %j', async (markdown) => {
+    const result = await richTextFromMarkdown(markdown);
+
+    expect(validateRichTextDocument(result)).toEqual([]);
   });
 });
