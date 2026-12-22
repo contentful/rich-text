@@ -136,6 +136,56 @@ const buildGenericBlockOrInline = async (
   ];
 };
 
+const isHeading = (nodeType: string) => /^heading-[1-6]$/.test(nodeType);
+
+/**
+ * Contentful only allows paragraphs inside a blockquote, but markdown quotes
+ * can hold headings, lists, nested quotes, tables and thematic breaks.
+ * Turns those into paragraphs (headings keep their content, containers are
+ * replaced by the paragraphs they hold, thematic breaks are dropped) so the
+ * text stays inside the quote. Other nodes, e.g. fallback results, are kept.
+ */
+const toQuoteContent = (nodes: Node[]): Node[] =>
+  _.flatMap(nodes, (node): Node[] => {
+    if (node.nodeType === BLOCKS.PARAGRAPH) {
+      return [node];
+    }
+    if (isHeading(node.nodeType)) {
+      return [{ ...(node as Block), nodeType: BLOCKS.PARAGRAPH }];
+    }
+    if (node.nodeType === BLOCKS.HR) {
+      return [];
+    }
+    if (
+      node.nodeType === BLOCKS.QUOTE ||
+      node.nodeType === BLOCKS.UL_LIST ||
+      node.nodeType === BLOCKS.OL_LIST ||
+      node.nodeType === BLOCKS.LIST_ITEM ||
+      node.nodeType === BLOCKS.TABLE ||
+      node.nodeType === BLOCKS.TABLE_ROW ||
+      node.nodeType === BLOCKS.TABLE_CELL
+    ) {
+      return toQuoteContent((node as Block).content);
+    }
+    return [node];
+  });
+
+const buildQuote = async (
+  node: MarkdownNode,
+  fallback: FallbackResolver,
+  appliedMarksTypes: string[],
+): Promise<Array<Block>> => {
+  const content = await mdToRichTextNodes(node.children, fallback, appliedMarksTypes);
+
+  return [
+    {
+      nodeType: BLOCKS.QUOTE,
+      content: toQuoteContent(content),
+      data: {},
+    } as Block,
+  ];
+};
+
 const buildTableCell = async (
   node: MarkdownNode,
   fallback: FallbackResolver,
@@ -250,6 +300,10 @@ async function mdToRichTextNode(
 
   if (isTableCell(nodeType)) {
     return await buildTableCell(node, fallback, appliedMarksTypes);
+  }
+
+  if (nodeType === BLOCKS.QUOTE) {
+    return await buildQuote(node, fallback, appliedMarksTypes);
   }
 
   if (isBlock(nodeType) || isInline(nodeType)) {
