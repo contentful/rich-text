@@ -33,6 +33,7 @@ The library will convert automatically the following markdown nodes:
 - `paragraph`
 - `heading`
 - `text`
+- `break`
 - `emphasis`
 - `strong`
 - `delete`

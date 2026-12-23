@@ -62,6 +62,39 @@ describe.each<[string, string[], string[]?]>([
   },
 );
 
+describe('hard line breaks', () => {
+  test.each([
+    ['two trailing spaces', 'Main Street 1  \n10115 Berlin'],
+    ['a backslash', 'Main Street 1\\\n10115 Berlin'],
+  ])('should convert %s to a newline', async (_name, markdown) => {
+    const result = await richTextFromMarkdown(markdown);
+
+    expect(result).toEqual(
+      document(
+        {},
+        block(BLOCKS.PARAGRAPH, {}, text('Main Street 1'), text('\n'), text('10115 Berlin')),
+      ),
+    );
+  });
+
+  test('should keep the marks around a line break', async () => {
+    const result = await richTextFromMarkdown('*first  \nsecond*');
+
+    expect(result).toEqual(
+      document(
+        {},
+        block(
+          BLOCKS.PARAGRAPH,
+          {},
+          text('first', mark(MARKS.ITALIC)),
+          text('\n', mark(MARKS.ITALIC)),
+          text('second', mark(MARKS.ITALIC)),
+        ),
+      ),
+    );
+  });
+});
+
 describe('parses complex inline image markdown correctly', () => {
   test('incoming markdown tree calls fallback twice', async () => {
     const fakeNode = { nodeType: 'image', data: {} };
