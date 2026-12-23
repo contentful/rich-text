@@ -14,7 +14,13 @@ import gfm from 'remark-gfm';
 import markdown from 'remark-parse';
 import unified from 'unified';
 
-import { MarkdownLinkNode, MarkdownNode, MarkdownTree } from './types';
+import {
+  MarkdownDefinitionNode,
+  MarkdownLinkNode,
+  MarkdownNode,
+  MarkdownReferenceNode,
+  MarkdownTree,
+} from './types';
 
 const markdownNodeTypes = new Map<string, string>([
   ['paragraph', BLOCKS.PARAGRAPH],
@@ -59,6 +65,14 @@ const markTypeFor = (node: MarkdownNode) => {
 
 const isLink = (node: MarkdownNode): node is MarkdownLinkNode => {
   return node.type === 'link';
+};
+
+const isLinkReference = (node: MarkdownNode): node is MarkdownReferenceNode => {
+  return node.type === 'linkReference';
+};
+
+const isDefinition = (node: MarkdownNode): node is MarkdownDefinitionNode => {
+  return node.type === 'definition';
 };
 
 const nodeContainerTypes = new Map([
@@ -344,9 +358,26 @@ function expandParagraphWithInlineImages(node: MarkdownNode): MarkdownNode[] {
   return allNodes;
 }
 
+// Collects the urls of `[identifier]: url` definitions. The first one wins, as in CommonMark.
+function collectDefinitions(
+  node: MarkdownTree,
+  definitions: Map<string, string> = new Map(),
+): Map<string, string> {
+  for (const child of node.children ?? []) {
+    if (isDefinition(child) && !definitions.has(child.identifier)) {
+      definitions.set(child.identifier, child.url);
+    }
+    collectDefinitions(child, definitions);
+  }
+  return definitions;
+}
+
 // Inline markdown images come in as nested within a MarkdownNode paragraph
 // so we must hoist them out before transforming to rich text.
+// Reference links (`[text][identifier]`) become regular links.
 function prepareMdAST(ast: MarkdownTree): MarkdownNode {
+  const definitions = collectDefinitions(ast);
+
   function prepareASTNodeChildren(node: MarkdownNode): MarkdownNode {
     if (!node.children) {
       return node;
@@ -355,6 +386,15 @@ function prepareMdAST(ast: MarkdownTree): MarkdownNode {
     const children = _.flatMap(node.children, (n) => expandParagraphWithInlineImages(n)).map((n) =>
       prepareASTNodeChildren(n),
     );
+
+    if (isLinkReference(node) && definitions.has(node.identifier)) {
+      return {
+        ...node,
+        type: 'link',
+        url: definitions.get(node.identifier),
+        children,
+      } as MarkdownLinkNode;
+    }
 
     return { ...node, children };
   }
