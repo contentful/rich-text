@@ -12,3 +12,11 @@ export interface MarkdownTree {
 export interface MarkdownLinkNode extends MarkdownNode {
   url: string;
 }
+
+export interface MarkdownReferenceNode extends MarkdownNode {
+  identifier: string;
+}
+
+export interface MarkdownDefinitionNode extends MarkdownLinkNode {
+  identifier: string;
+}

@@ -38,6 +38,7 @@ The library will convert automatically the following markdown nodes:
 - `delete`
 - `inlineCode`
 - `link`
+- `linkReference` (with its `definition`)
 - `thematicBreak`
 - `blockquote`
 - `list`

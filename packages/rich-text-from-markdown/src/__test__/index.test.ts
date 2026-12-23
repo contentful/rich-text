@@ -172,4 +172,32 @@ describe('links', () => {
       ),
     );
   });
+
+  const link = (uri: string, value: string) =>
+    inline(INLINES.HYPERLINK, { data: { uri } }, text(value));
+
+  test.each([
+    ['full', 'See [the docs][Docs].\n\n[docs]: https://contentful.com', 'the docs'],
+    ['collapsed', 'See [docs][].\n\n[docs]: https://contentful.com', 'docs'],
+    ['shortcut', 'See [docs].\n\n[docs]: https://contentful.com', 'docs'],
+  ])('should convert a %s reference link', async (_name, markdown, value) => {
+    const result = await richTextFromMarkdown(markdown);
+
+    expect(result).toEqual(
+      document(
+        {},
+        block(BLOCKS.PARAGRAPH, {}, text('See '), link('https://contentful.com', value), text('.')),
+      ),
+    );
+  });
+
+  test('should use the first definition, wherever it is in the document', async () => {
+    const result = await richTextFromMarkdown(
+      '[docs]\n\n> [docs]: https://first.com\n\n[docs]: https://second.com',
+    );
+
+    expect(result.content[0]).toEqual(
+      block(BLOCKS.PARAGRAPH, {}, link('https://first.com', 'docs')),
+    );
+  });
 });
