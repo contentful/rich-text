@@ -48,3 +48,11 @@ const document = {
 
 documentToPlainTextString(document); // -> Hello world!
 ```
+
+## Custom block divisor
+
+`documentToPlainTextString(document, blockDivisor)` accepts an optional second argument, `blockDivisor`, which is inserted between block-level elements in the resulting string. It defaults to a single space (`' '`). Pass a different string to change the separator, for example a newline:
+
+```javascript
+const plainText = documentToPlainTextString(document, '\n');
+```
